@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Shopping List</h1>
+    <input placeholder="Enter the item" id="user_input"></input>
+    <button id="add_button">Add item</button>
+    <div id="shopping_div"></div>
+    <p id="total_items"></p>
+</body>
+<script>
+    let userInput = document.getElementById("user_input")
+    let addBtn = document.getElementById("add_button")
+    let shoppingDiv = document.getElementById("shopping_div")
+    let totalItemsPara = document.getElementById("total_items")
+    let shoppingList = ["Milk", "Bread", "Eggs", "Rice", "Sugar"]
+    function displayList() {
+        shoppingDiv.innerHTML = ""
+     
+            for (let x = 0; x < shoppingList.length; x++) {
+                shoppingDiv.innerHTML += "<p>" + shoppingList[x] + "</p>";
+            }
+            totalItemsPara.innerHTML = "Total Items: " + shoppingList.length;
+        }
+
+        displayList();
+
+        let addItems = () => {
+            let userInputValue = userInput.value;
+            shoppingList.push(userInputValue);
+            displayList();
+            userInput.value = "";
+        }
+
+        addBtn.addEventListener("click", addItems);
+    </script>
+</body>
+</html>
